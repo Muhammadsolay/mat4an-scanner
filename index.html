@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8"></script>
+<style>
+  body{margin:0;background:#000;color:#fff;font-family:sans-serif;text-align:center}
+  #r{width:100%}
+</style>
+</head>
+<body>
+<p>Shtrix kodni kameraga tuting</p>
+<div id="r"></div>
+<script>
+const tg = Telegram.WebApp;
+tg.ready(); tg.expand();
+const F = Html5QrcodeSupportedFormats;
+const s = new Html5Qrcode("r", {
+  formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39],
+  verbose: false
+});
+let done = false;
+s.start({facingMode: "environment"},
+  {fps: 10, qrbox: {width: 300, height: 150}},
+  code => { if (done) return; done = true; tg.sendData(code); },
+  () => {});
+</script>
+</body>
+</html>
